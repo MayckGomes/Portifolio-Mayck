@@ -10,7 +10,6 @@ window.PORTFOLIO = {
     "about": "Construo apps que **rodam rápido**, APIs que não caem e interfaces que dão vontade de **tocar**. Do Android ao servidor, sozinho ou em time.",
     "email": "mayckgomes.dev@gmail.com",
     "github": "https://github.com/MayckGomes",
-    "curriculo": "https://mayckgomes-dev.onrender.com",
     "location": "Maceió, AL",
     "timezone": "America/Maceio",
     "clockLabel": "MCZ",
@@ -40,6 +39,28 @@ window.PORTFOLIO = {
     "Back-end",
     "Mobile",
     "Redes"
+  ],
+  "highlights": [
+    {
+      "label": "Hackathon",
+      "place": "3º",
+      "placeLabel": "lugar",
+      "title": "Hackathon OxeTech Academy",
+      "sub": "Match Tech — Conectando Talentos e Oportunidades",
+      "text": "Terceiro lugar com a equipe Match, entre seis equipes e cerca de 30 estudantes reunidos na Ufal para criar MVPs de recrutamento com inteligência artificial.",
+      "tags": [
+        "Equipe Match",
+        "Julho 2026",
+        "Ufal · Maceió",
+        "IA"
+      ],
+      "link": "https://www.jornaldealagoas.com.br/ciencia/2026/07/27/1047-hackathon-em-alagoas-desenvolve-solucoes-com-ia-para-conectar-talentos-ao-mercado",
+      "image": "hackathon.webp",
+      "imagePosition": "50%",
+      "imageAlt": "Equipe com os troféus de 3º lugar no Hackathon OxeTech Academy",
+      "linkLabel": "Ler a matéria",
+      "source": "Jornal de Alagoas"
+    }
   ],
   "projects": [
     {
@@ -108,7 +129,8 @@ window.PORTFOLIO = {
     "Android",
     "Spring Boot",
     "Python",
-    "SQL",
+    "PostgreSQL",
+    "SQL Server",
     "Git"
   ],
   "timeline": [
