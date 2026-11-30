@@ -10,6 +10,7 @@ window.PORTFOLIO = {
     "about": "Construo apps que **rodam rápido**, APIs que não caem e interfaces que dão vontade de **tocar**. Do Android ao servidor, sozinho ou em time.",
     "email": "mayckgomes.dev@gmail.com",
     "github": "https://github.com/MayckGomes",
+    "curriculo": "https://mayckgomes-dev.onrender.com",
     "location": "Maceió, AL",
     "timezone": "America/Maceio",
     "clockLabel": "MCZ",
@@ -56,7 +57,7 @@ window.PORTFOLIO = {
       ],
       "link": "https://www.jornaldealagoas.com.br/ciencia/2026/07/27/1047-hackathon-em-alagoas-desenvolve-solucoes-com-ia-para-conectar-talentos-ao-mercado",
       "image": "hackathon.webp",
-      "imagePosition": "50%",
+      "imagePosition": "72% 40%",
       "imageAlt": "Equipe com os troféus de 3º lugar no Hackathon OxeTech Academy",
       "linkLabel": "Ler a matéria",
       "source": "Jornal de Alagoas"
@@ -66,6 +67,7 @@ window.PORTFOLIO = {
     {
       "title": "DatePlan",
       "tags": [
+        "Open Source",
         "KMP",
         "CMP",
         "Koin",
@@ -87,7 +89,7 @@ window.PORTFOLIO = {
         "Nginx"
       ],
       "desc": "API aberta feita sobre medida para o DatePlan, com foco em robustez e segurança.",
-      "link": "https://github.com/MayckGomes/DatePlan-API-v2",
+      "link": "https://github.com/DatePlanApplication/DatePlan-API",
       "linkLabel": "Ver no GitHub",
       "badge": "Em Prod",
       "image": "",
@@ -129,8 +131,7 @@ window.PORTFOLIO = {
     "Android",
     "Spring Boot",
     "Python",
-    "PostgreSQL",
-    "SQL Server",
+    "SQL",
     "Git"
   ],
   "timeline": [
@@ -157,6 +158,20 @@ window.PORTFOLIO = {
       "title": "Jovem Aprendiz Administrativo",
       "where": "Nordil Alagoas",
       "more": "Boletos, contas a pagar e receber e notas fiscais, usando Winthor e Harpia. Base de processo e disciplina que levo pro código."
+    }
+  ],
+  "academic": [
+    {
+      "yr": "2026",
+      "title": "Eng. de Software Moderna",
+      "where": "OxeTech Academy",
+      "more": "Programa de engenharia de software com foco em práticas modernas de desenvolvimento."
+    },
+    {
+      "yr": "Cursando",
+      "title": "Análise e Desenv. de Sistemas",
+      "where": "Centro Univ. Mário Pontes Jucá",
+      "more": "Graduação em ADS."
     }
   ]
 };

@@ -41,7 +41,9 @@ document.head.appendChild(st);
   const NEW={
     projects:{title:'Novo projeto',tags:[],desc:'',link:'',linkLabel:'Ver no GitHub',badge:'',image:'',imagePosition:'50% 0%'},
     timeline:{yr:'',title:'Novo item',where:'',more:''},
-    facts:{label:'',value:''}
+    academic:{yr:'',title:'Novo item',where:'',more:''},
+    facts:{label:'',value:''},
+    highlights:{label:'Destaque',place:'',placeLabel:'',title:'Novo destaque',sub:'',text:'',tags:[],link:'',linkLabel:'Ler a matéria',source:'',image:'',imagePosition:'50% 40%',imageAlt:''}
   };
   const get=path=>path.split('.').reduce((o,k)=>o==null?o:o[k],DATA);
   const set=(path,val)=>{const ks=path.split('.');let o=DATA;ks.slice(0,-1).forEach(k=>{if(o[k]==null)o[k]={};o=o[k]});o[ks[ks.length-1]]=val};
@@ -54,7 +56,7 @@ document.head.appendChild(st);
   tg.addEventListener('click',()=>ed.classList.toggle('open'));
 
   let tab='perfil';
-  const TABS=[['perfil','Perfil'],['projetos','Projetos'],['stack','Stack'],['faixa','Faixa'],['trajetoria','Trajetória']];
+  const TABS=[['perfil','Perfil'],['destaque','Destaque'],['projetos','Projetos'],['stack','Stack'],['faixa','Faixa'],['trajetoria','Profissional'],['academica','Acadêmica']];
 
   const fld=(label,path,o={})=>{
     const kind=o.kind||'text', v=get(path);
@@ -84,6 +86,14 @@ document.head.appendChild(st);
         +(DATA.facts||[]).map((f,i)=>item('facts',i,f.label,fld('Título',`facts.${i}.label`)+fld('Texto',`facts.${i}.value`))).join('')
         +addBtn('facts','Adicionar fato');
     }
+    if(tab==='destaque'){
+      return `<p class="ed-hint">Seção de conquistas. Sem nenhum destaque na lista, a seção some do site. "Posição" é o número grande (ex.: 3º).</p>`
+        +(DATA.highlights||[]).map((h,i)=>item('highlights',i,h.title,
+          fld('Rótulo (ex.: Hackathon)',`highlights.${i}.label`)+fld('Posição (ex.: 3º)',`highlights.${i}.place`)+fld('Legenda da posição (ex.: lugar)',`highlights.${i}.placeLabel`)
+          +fld('Título',`highlights.${i}.title`)+fld('Subtítulo',`highlights.${i}.sub`)+fld('Texto',`highlights.${i}.text`,{area:true})
+          +fld('Etiquetas (separe por vírgula)',`highlights.${i}.tags`,{kind:'list'})+fld('Link (URL)',`highlights.${i}.link`)+fld('Texto do botão',`highlights.${i}.linkLabel`)+fld('Fonte (ex.: Jornal de Alagoas)',`highlights.${i}.source`)+fld('Foto (caminho ou URL; vazio = sem foto)',`highlights.${i}.image`)+fld('Enquadramento da foto (ex.: 50% 40%)',`highlights.${i}.imagePosition`)+fld('Descrição da foto (acessibilidade)',`highlights.${i}.imageAlt`))).join('')
+        +addBtn('highlights','Adicionar destaque');
+    }
     if(tab==='projetos'){
       return `<p class="ed-hint">Os cards aparecem na ordem da lista. Sem link, o card fica sem o botão.</p>`
         +(DATA.projects||[]).map((p,i)=>item('projects',i,p.title,
@@ -94,10 +104,11 @@ document.head.appendChild(st);
     }
     if(tab==='stack') return `<p class="ed-hint">Uma tecnologia por linha.</p>`+fld('Tecnologias','stack',{kind:'lines'});
     if(tab==='faixa') return `<p class="ed-hint">Palavras da faixa que rola sozinha. Uma por linha.</p>`+fld('Palavras','marquee',{kind:'lines'});
-    return `<p class="ed-hint">Do mais recente pro mais antigo. O texto "detalhe" aparece ao passar o mouse.</p>`
-      +(DATA.timeline||[]).map((t,i)=>item('timeline',i,t.title,
-        fld('Período',`timeline.${i}.yr`)+fld('Título',`timeline.${i}.title`)+fld('Onde',`timeline.${i}.where`)+fld('Detalhe',`timeline.${i}.more`,{area:true}))).join('')
-      +addBtn('timeline','Adicionar item');
+    const key=tab==='academica'?'academic':'timeline';
+    return `<p class="ed-hint">${key==='academic'?'Formação e cursos.':'Experiências de trabalho.'} Do mais recente pro mais antigo. O texto "detalhe" aparece ao passar o mouse.</p>`
+      +(DATA[key]||[]).map((t,i)=>item(key,i,t.title,
+        fld('Período',`${key}.${i}.yr`)+fld('Título',`${key}.${i}.title`)+fld('Onde',`${key}.${i}.where`)+fld('Detalhe',`${key}.${i}.more`,{area:true}))).join('')
+      +addBtn(key,'Adicionar item');
   }
 
   function panel(){

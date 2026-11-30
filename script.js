@@ -101,9 +101,12 @@ function render(){
     </a>`:'');
 
   $('#stackgrid').innerHTML=(DATA.stack||[]).map((s,i)=>`<span class="chip rv" style="--d:${Math.min(i,12)*40}ms">${esc(s)}</span>`).join('');
-  $('#tl').innerHTML=(DATA.timeline||[]).map(t=>`
+  const tlRows=a=>(a||[]).map(t=>`
     <div class="row rv"><div class="yr">${esc(t.yr)}</div><h4>${esc(t.title)}</h4><div class="where">${esc(t.where)}</div>
     <div class="more"><div>${esc(t.more)}</div></div></div>`).join('');
+  $('#tl').innerHTML=tlRows(DATA.timeline);
+  $('#academicBox').hidden=!(DATA.academic&&DATA.academic.length);
+  $('#tla').innerHTML=tlRows(DATA.academic);
 
   $('#mail').href='mailto:'+(p.email||'');
   const av=String(p.availability||'').trim(); $('#avail').hidden=!av; $('#availTxt').textContent=av;
@@ -268,39 +271,41 @@ html.egg-open{overflow:hidden}
 #egg button,#egg a{cursor:pointer!important}
 @keyframes eggIn{from{opacity:0;filter:brightness(4) blur(2px)}to{opacity:1;filter:none}}
 @keyframes eggFlick{0%,100%{opacity:1}47%{opacity:.96}50%{opacity:.9}53%{opacity:.97}}
-#egg .scr{position:relative;display:flex;flex-direction:column;gap:.5rem;width:min(980px,100vw);height:min(660px,100dvh);padding:1rem 1.3rem;overflow:hidden;
+#egg .eg-scr{position:relative;display:flex;flex-direction:column;gap:.5rem;width:min(980px,100vw);height:min(660px,100dvh);padding:1rem 1.3rem;overflow:hidden;
   border:0;border-radius:0;background:none;
   box-shadow:none;animation:eggFlick 6s infinite}
-@media(max-width:720px){#egg .scr{width:100vw;height:100dvh;border:0;border-radius:0;padding:.8rem .9rem}}
-#egg .scan{position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 1px,transparent 1px,transparent 3px)}
-#egg .bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:rgba(61,255,117,.65);border-bottom:1px dashed rgba(61,255,117,.3);padding-bottom:.4rem;font-size:.85em}
-#egg .x,#egg .chip{white-space:nowrap;font:inherit;color:inherit;background:none;border:1px solid rgba(61,255,117,.4);border-radius:4px;padding:.05em .5em;text-shadow:inherit}
-#egg .x:hover,#egg .chip:hover,#egg .x:focus-visible,#egg .chip:focus-visible{background:#3dff75;color:#010503;text-shadow:none;outline:none}
-#egg .out{flex:1;min-height:0;overflow-y:auto;white-space:pre-wrap;word-break:break-word;scrollbar-width:none;-ms-overflow-style:none}
-#egg .out::-webkit-scrollbar{display:none}
-#egg .out a{color:#b6ffca;text-decoration:underline}
-#egg .out .cmd{color:#b6ffca}
-#egg .row{display:flex;gap:.6rem;align-items:center}
-#egg .ps{color:#b6ffca;white-space:nowrap}
+@media(max-width:720px){#egg .eg-scr{width:100vw;height:100dvh;border:0;border-radius:0;padding:.8rem .9rem}}
+#egg .eg-scan{position:absolute;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0,rgba(0,0,0,.28) 1px,transparent 1px,transparent 3px)}
+#egg .eg-bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:rgba(61,255,117,.65);border:0;padding-bottom:.4rem;font-size:.85em}
+#egg .eg-x,#egg .eg-chip{white-space:nowrap;font:inherit;color:inherit;background:none;border:0;border-radius:0;outline:0;padding:.05em .3em;text-shadow:inherit}
+#egg .eg-chips .eg-chip::before{content:'[ '}
+#egg .eg-chips .eg-chip::after{content:' ]'}
+#egg .eg-x:hover,#egg .eg-chip:hover,#egg .eg-x:focus-visible,#egg .eg-chip:focus-visible{background:#3dff75;color:#010503;text-shadow:none;outline:none}
+#egg .eg-out{flex:1;min-height:0;overflow-y:auto;white-space:pre-wrap;word-break:break-word;scrollbar-width:none;-ms-overflow-style:none}
+#egg .eg-out::-webkit-scrollbar{display:none}
+#egg .eg-out a{color:#b6ffca;text-decoration:underline}
+#egg .eg-out .eg-cmd{color:#b6ffca}
+#egg .eg-row{display:flex;gap:.6rem;align-items:center}
+#egg .eg-ps{color:#b6ffca;white-space:nowrap}
 #egg input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#3dff75;font:inherit;text-shadow:inherit;caret-color:#3dff75;padding:0}
-#egg .chips{display:flex;gap:.5rem;flex-wrap:wrap}
-#egg .game{flex:1;min-height:0;display:flex;flex-direction:column;gap:.4rem}
-#egg .hud{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#b6ffca}
-#egg .cv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
-#egg .game,#egg .cv,#egg canvas{touch-action:none}
+#egg .eg-chips{display:flex;gap:.5rem;flex-wrap:wrap}
+#egg .eg-game{flex:1;min-height:0;display:flex;flex-direction:column;gap:.4rem}
+#egg .eg-hud{display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#b6ffca}
+#egg .eg-cv{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+#egg .eg-game,#egg .eg-cv,#egg canvas{touch-action:none}
 #egg canvas{display:block;touch-action:none;max-width:100%;max-height:100%}
-#egg .sc{white-space:nowrap}
+#egg .eg-sc{white-space:nowrap}
 @media(hover:none){
-  #egg .kbd{display:none}
+  #egg .eg-kbd{display:none}
   #egg{text-shadow:0 0 3px rgba(61,255,117,.5);overscroll-behavior:contain}
   #egg.on{animation:none}
   #egg{background:radial-gradient(ellipse at 50% 42%,#052112 0%,#020a05 70%)}
-  #egg .scr{animation:none;box-shadow:none;background:none}
-  #egg .out{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #egg .eg-scr{animation:none;box-shadow:none;background:none}
+  #egg .eg-out{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
   #egg button{touch-action:manipulation}
 }
-@media(max-width:720px){#egg .hm{display:none}}
-@media(prefers-reduced-motion:reduce){#egg.on,#egg .scr{animation:none}}
+@media(max-width:720px){#egg .eg-hm{display:none}}
+@media(prefers-reduced-motion:reduce){#egg.on,#egg .eg-scr{animation:none}}
 `;
   document.head.appendChild(s);
 }
@@ -309,16 +314,16 @@ html.egg-open{overflow:hidden}
 function build(){
   if(root) return; injectCss();
   root=document.createElement('div'); root.id='egg'; root.setAttribute('role','dialog'); root.setAttribute('aria-modal','true'); root.setAttribute('aria-label','Terminal escondido');
-  root.innerHTML=`<div class="scr">
-    <div class="bar"><span>MG-TERM v1.0<span class="hm"> — sessão: visitante</span></span><button type="button" class="x" data-k="exit" aria-label="Fechar terminal"><span class="kbd">[ESC] </span>sair</button></div>
-    <div class="out" aria-live="polite"></div>
-    <div class="game" hidden><div class="hud"><span class="sc"></span><button type="button" class="chip" data-k="back" aria-label="Voltar ao terminal"><span class="kbd">[ESC] </span>terminal</button></div><div class="cv"><canvas></canvas></div></div>
-    <form class="row" autocomplete="off"><label class="ps" for="egg-in">visitante@mayck:~$</label><input id="egg-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal"></form>
-    <div class="chips"><button type="button" class="chip" data-k="help">help</button><button type="button" class="chip" data-k="projetos">projetos</button><button type="button" class="chip" data-k="snake">snake</button><button type="button" class="chip" data-k="matrix">matrix</button><button type="button" class="chip" data-k="clear">clear</button></div>
-    <div class="scan"></div></div>`;
+  root.innerHTML=`<div class="eg-scr">
+    <div class="eg-bar"><span>MG-TERM v1.0<span class="eg-hm"> — sessão: visitante</span></span><button type="button" class="eg-x" data-k="exit" aria-label="Fechar terminal"><span class="eg-kbd">[ESC] </span>sair</button></div>
+    <div class="eg-out" aria-live="polite"></div>
+    <div class="eg-game" hidden><div class="eg-hud"><span class="eg-sc"></span><button type="button" class="eg-chip" data-k="back" aria-label="Voltar ao terminal"><span class="eg-kbd">[ESC] </span>terminal</button></div><div class="eg-cv"><canvas></canvas></div></div>
+    <form class="eg-row" autocomplete="off"><label class="eg-ps" for="egg-in">visitante@mayck:~$</label><input id="egg-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Terminal"></form>
+    <div class="eg-chips"><button type="button" class="eg-chip" data-k="help">help</button><button type="button" class="eg-chip" data-k="projetos">projetos</button><button type="button" class="eg-chip" data-k="snake">snake</button><button type="button" class="eg-chip" data-k="matrix">matrix</button><button type="button" class="eg-chip" data-k="clear">clear</button></div>
+    <div class="eg-scan"></div></div>`;
   document.body.appendChild(root);
-  out=root.querySelector('.out'); game=root.querySelector('.game'); cv=root.querySelector('.cv'); cvs=root.querySelector('canvas');
-  ctx=cvs.getContext('2d'); form=root.querySelector('.row'); input=root.querySelector('input'); chips=root.querySelector('.chips'); scTxt=root.querySelector('.sc');
+  out=root.querySelector('.eg-out'); game=root.querySelector('.eg-game'); cv=root.querySelector('.eg-cv'); cvs=root.querySelector('canvas');
+  ctx=cvs.getContext('2d'); form=root.querySelector('.eg-row'); input=root.querySelector('input'); chips=root.querySelector('.eg-chips'); scTxt=root.querySelector('.eg-sc');
   form.addEventListener('submit',e=>{e.preventDefault(); const v=input.value; input.value=''; if(busy) return; if(v.trim()){hist.push(v);hpos=hist.length;} run(v);});
   input.addEventListener('keydown',e=>{
     if(e.key==='ArrowUp'){e.preventDefault(); if(hpos>0){hpos--;input.value=hist[hpos]||'';}}
@@ -327,7 +332,7 @@ function build(){
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-k]');
     if(b){ const k=b.dataset.k; if(k==='exit') return closeEgg(); if(k==='back') return toTerm(); if(!busy&&mode==='term') run(k); return; }
-    if(mode==='term'&&e.target.closest('.out')&&!String(getSelection())) input.focus();
+    if(mode==='term'&&e.target.closest('.eg-out')&&!String(getSelection())) input.focus();
   });
   root.addEventListener('pointerdown',()=>{ if(busy&&mode==='term') skip=true; },{passive:true});
   bindViewport();
@@ -391,7 +396,7 @@ CMDS['snake.exe']=CMDS.snake; CMDS['matrix.exe']=CMDS.matrix;
 
 async function run(raw){
   busy=true; skip=false; input.readOnly=true;
-  await line('visitante@mayck:~$ '+raw,{speed:0,cls:'cmd'});
+  await line('visitante@mayck:~$ '+raw,{speed:0,cls:'eg-cmd'});
   const parts=raw.trim().split(/\s+/).filter(Boolean);
   const name=(parts[0]||'').toLowerCase().replace(/^\.\//,'');
   if(name){
@@ -519,7 +524,7 @@ function banner(lines){
   if(mxw>avail) sm=Math.max(8,Math.floor(sm*avail/mxw));
   ctx.font=`${big}px ${FONT}`; const bigW=ctx.measureText(lines[0]).width; if(bigW>avail) big=Math.max(10,Math.floor(big*avail/bigW));
   const lh=sm*1.4,bh=big*1.3+(lines.length-1)*lh+S.cell*1.2,x=(w-bw)/2,y=(h-bh)/2;
-  ctx.fillStyle='rgba(1,10,4,.9)'; ctx.fillRect(x,y,bw,bh); ctx.strokeStyle='rgba(61,255,117,.7)'; ctx.lineWidth=1; ctx.strokeRect(x+.5,y+.5,bw-1,bh-1);
+  ctx.fillStyle='rgba(1,10,4,.9)'; ctx.fillRect(x,y,bw,bh);
   ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.shadowColor='rgba(61,255,117,.9)'; ctx.shadowBlur=S.cell*.4;
   ctx.fillStyle='#eafff0'; ctx.font=`${big}px ${FONT}`; ctx.fillText(lines[0],w/2,y+S.cell*.5+big*.65);
   ctx.fillStyle='#3dff75'; ctx.font=`${sm}px ${FONT}`;
