@@ -142,19 +142,7 @@ window.PORTFOLIO = {
       "more": "Atuando em suporte e infra, aprendendo o lado operacional que sustenta os sistemas em produção."
     },
     {
-      "yr": "2026",
-      "title": "Eng. de Software Moderna",
-      "where": "OxeTech Academy",
-      "more": "Programa de engenharia de software com foco em práticas modernas de desenvolvimento."
-    },
-    {
-      "yr": "Cursando",
-      "title": "Análise e Desenv. de Sistemas",
-      "where": "Centro Univ. Mário Pontes Jucá",
-      "more": "Graduação em ADS."
-    },
-    {
-      "yr": "Antes",
+      "yr": "2024 — 2026",
       "title": "Jovem Aprendiz Administrativo",
       "where": "Nordil Alagoas",
       "more": "Boletos, contas a pagar e receber e notas fiscais, usando Winthor e Harpia. Base de processo e disciplina que levo pro código."
@@ -168,10 +156,10 @@ window.PORTFOLIO = {
       "more": "Programa de engenharia de software com foco em práticas modernas de desenvolvimento."
     },
     {
-      "yr": "Cursando",
+      "yr": "2024",
       "title": "Análise e Desenv. de Sistemas",
-      "where": "Centro Univ. Mário Pontes Jucá",
-      "more": "Graduação em ADS."
+      "where": "UMJ - Centro Univ. Mário Pontes Jucá",
+      "more": "Base de Algoritimos, Lógica de Programação, Banco de Dados. "
     }
   ]
 };
